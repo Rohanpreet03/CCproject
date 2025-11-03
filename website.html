@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Academy - Your Success Partner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #ffeef8 0%, #e0f7ff 100%);
+            color: #2c3e50;
+        }
+
+        /* Animated Background Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: floatParticle 15s infinite ease-in-out;
+            opacity: 0.6;
+        }
+
+        @keyframes floatParticle {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.6; }
+            25% { transform: translate(100px, -100px) scale(1.2); opacity: 0.8; }
+            50% { transform: translate(-50px, -200px) scale(0.8); opacity: 0.4; }
+            75% { transform: translate(-100px, -100px) scale(1.1); opacity: 0.7; }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1.2rem 5%;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 50%, #6c5ce7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: logoGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes logoGlow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(255, 107, 157, 0.3)); }
+            50% { filter: drop-shadow(0 0 20px rgba(255, 107, 157, 0.6)); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #2c3e50;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b9d;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 100%);
+            transform: translateY(-3px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff6b9d, #c44569);
+            transition: width 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after {
+            width: 80%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffeef8 0%, #d4f1f4 50%, #e0f7ff 100%);
+        }
+
+        .hero-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape1 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, #ffa8c5, #ffd3e0);
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .shape2 {
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(135deg, #a8e6ff, #c3f0ff);
+            bottom: -150px;
+            right: -150px;
+            animation-delay: 5s;
+        }
+
+        .shape3 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #ffd89b, #ffe9c5);
+            top: 50%;
+            right: 10%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            33% { transform: translate(50px, -50px) scale(1.2) rotate(120deg); }
+            66% { transform: translate(-30px, 30px) scale(0.8) rotate(240deg); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            padding: 0 2rem;
+            max-width: 1000px;
+            animation: heroFadeIn 1.5s ease;
+        }
+
+        @keyframes heroFadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 50%, #6c5ce7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleBounce 2s ease infinite;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            line-height: 1.2;
+        }
+
+        @keyframes titleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            color: #34495e;
+            animation: fadeInUp 1s ease 0.3s both;
+            font-weight: 500;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.3rem 3.5rem;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 15px 35px rgba(255, 107, 157, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .cta-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(255, 107, 157, 0.6);
+        }
+
+        .cta-secondary {
+            background: linear-gradient(135deg, #6c5ce7 0%, #a55eea 100%);
+            box-shadow: 0 15px 35px rgba(108, 92, 231, 0.4);
+        }
+
+        .cta-secondary:hover {
+            box-shadow: 0 20px 50px rgba(108, 92, 231, 0.6);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Floating Icons */
+        .floating-icons {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .floating-icon {
+            position: absolute;
+            font-size: 3rem;
+            animation: floatIcon 15s infinite ease-in-out;
+            opacity: 0.3;
+        }
+
+        @keyframes floatIcon {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(50px, -80px) rotate(90deg); }
+            50% { transform: translate(-30px, -150px) rotate(180deg); }
+            75% { transform: translate(-80px, -80px) rotate(270deg); }
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 5rem 5%;
+            background: white;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3rem;
+            max-width: 1300px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffd3e0 50%, #ffb3cc 100%);
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.2);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s;
+        }
+
+        .stat-item:hover::before {
+            left: 100%;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-20px) scale(1.05) rotate(3deg);
+            box-shadow: 0 25px 60px rgba(255, 107, 157, 0.4);
+        }
+
+        .stat-item h3 {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            font-weight: 900;
+        }
+
+        .stat-item p {
+            color: #c44569;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* Courses Section */
+        .courses {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, #e0f7ff 0%, #ffeef8 100%);
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.5rem;
+            margin-bottom: 4rem;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 50%, #6c5ce7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            padding-bottom: 1.5rem;
+            animation: titleSlide 1s ease;
+        }
+
+        @keyframes titleSlide {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b9d, #c44569, #6c5ce7);
+            border-radius: 3px;
+            animation: widthGrow 1s ease;
+        }
+
+        @keyframes widthGrow {
+            from { width: 0; }
+            to { width: 150px; }
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            cursor: pointer;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            transition: left 0.6s;
+        }
+
+        .course-card:hover::before {
+            left: 100%;
+        }
+
+        .course-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #ff6b9d, #c44569, #6c5ce7);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .course-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .course-card:hover {
+            transform: translateY(-25px) scale(1.03);
+            box-shadow: 0 30px 70px rgba(255, 107, 157, 0.3);
+        }
+
+        .course-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffd3e0 100%);
+            border-radius: 25px;
+            transition: all 0.5s ease;
+            animation: iconBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(-5deg); }
+            75% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .course-card:hover .course-icon {
+            transform: scale(1.2) rotate(360deg);
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+        }
+
+        .course-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+            transition: all 0.3s;
+        }
+
+        .course-card:hover h3 {
+            color: #ff6b9d;
+            transform: scale(1.05);
+        }
+
+        .course-card p {
+            color: #7f8c8d;
+            line-height: 2;
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .course-features {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .course-features li {
+            padding: 1rem 0;
+            color: #34495e;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+            transition: all 0.3s;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .course-features li:hover {
+            padding-left: 10px;
+            color: #ff6b9d;
+        }
+
+        .course-features li::before {
+            content: '✓';
+            color: white;
+            font-weight: bold;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+
+        .course-features li:hover::before {
+            transform: rotate(360deg) scale(1.2);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 5%;
+            background: white;
+            position: relative;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 3rem;
+            background: linear-gradient(135deg, #e0f7ff 0%, #b3e5fc 50%, #81d4fa 100%);
+            border-radius: 25px;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 15px 40px rgba(129, 212, 250, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-item::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .feature-item:hover::before {
+            width: 500px;
+            height: 500px;
+        }
+
+        .feature-item:hover {
+            transform: scale(1.1) rotate(-3deg);
+            box-shadow: 0 25px 60px rgba(129, 212, 250, 0.4);
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            background: white;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.5s ease;
+        }
+
+        .feature-item:hover .feature-icon {
+            transform: rotateY(360deg) scale(1.1);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .feature-item h3 {
+            margin-bottom: 1rem;
+            color: #2c3e50;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .feature-item:hover h3 {
+            color: #0288d1;
+            transform: scale(1.1);
+        }
+
+        .feature-item p {
+            color: #34495e;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, #ffeef8 0%, #e0f7ff 100%);
+            position: relative;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 8rem;
+            color: #ffd3e0;
+            font-family: serif;
+            line-height: 1;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 60px rgba(255, 107, 157, 0.3);
+        }
+
+        .testimonial-card p {
+            color: #34495e;
+            line-height: 2;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            font-size: 1.05rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .student-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .student-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .student-name {
+            font-weight: bold;
+            color: #ff6b9d;
+            font-size: 1.1rem;
+        }
+
+        .student-achievement {
+            color: #7f8c8d;
+            font-size: 0.95rem;
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 50%, #6c5ce7 100%);
+            text-align: center;
+            color: white;
+        }
+
+        .cta-banner h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .cta-banner p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-banner .cta-button {
+            background: white;
+            color: #ff6b9d;
+            font-size: 1.3rem;
+            padding: 1.5rem 4rem;
+        }
+
+        .cta-banner .cta-button:hover {
+            background: #ffeef8;
+            transform: translateY(-8px) scale(1.08);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            padding: 4rem 5% 2rem;
+            color: white;
+        }
+
+        .footer-content {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            color: #ffd3e0;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #b4b4d4;
+            line-height: 2;
+            text-decoration: none;
+            display: block;
+            transition: all 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #ffd3e0;
+            padding-left: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 2rem;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            background: rgba(255,255,255,0.1);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-10px) rotate(360deg) scale(1.2);
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.4s;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-10px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* Scroll animations */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(80px);
+            transition: all 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-reveal-left {
+            opacity: 0;
+            transform: translateX(-80px);
+            transition: all 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .scroll-reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scroll-reveal-right {
+            opacity: 0;
+            transform: translateX(80px);
+            transition: all 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .scroll-reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Particles -->
+    <div class="particles">
+        <div class="particle" style="width: 10px; height: 10px; background: #ff6b9d; top: 20%; left: 10%; animation-delay: 0s;"></div>
+        <div class="particle" style="width: 15px; height: 15px; background: #6c5ce7; top: 60%; left: 80%; animation-delay: 2s;"></div>
+        <div class="particle" style="width: 8px; height: 8px; background: #81d4fa; top: 40%; left: 60%; animation-delay: 4s;"></div>
+        <div class="particle" style="width: 12px; height: 12px; background: #ffd89b; top: 70%; left: 30%; animation-delay: 6s;"></div>
+        <div class="particle" style="width: 10px; height: 10px; background: #c44569; top: 10%; left: 70%; animation-delay: 3s;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-content">
+            <div class="logo">🎓 Elite Academy</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#testimonials">Success Stories</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <div class="floating-shape shape1"></div>
+            <div class="floating-shape shape2"></div>
+            <div class="floating-shape shape3"></div>
+        </div>
+        <div class="floating-icons">
+            <div class="floating-icon" style="top: 15%; left: 10%; animation-delay: 0s;">📚</div>
+            <div class="floating-icon" style="top: 70%; left: 15%; animation-delay: 2s;">🎯</div>
+            <div class="floating-icon" style="top: 20%; right: 10%; animation-delay: 4s;">🏆</div>
+            <div class="floating-icon" style="bottom: 20%; right: 20%; animation-delay: 6s;">⭐</div>
+            <div class="floating-icon" style="top: 50%; left: 5%; animation-delay: 8s;">💡</div>
+        </div>
+        <div class="hero-content">
+            <h1>🌟 Transform Your Dreams Into Reality</h1>
+            <p>India's Most Trusted & Loved Coaching Institute for All Competitive Exams</p>
+            <div class="cta-buttons">
+                <a href="#courses" class="cta-button">🚀 Explore Courses</a>
+                <a href="#contact" class="cta-button cta-secondary">📞 Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item scroll-reveal">
+                <h3>15000+</h3>
+                <p>🎓 Happy Students</p>
+            </div>
+            <div class="stat-item scroll-reveal">
+                <h3>98%</h3>
+                <p>✅ Success Rate</p>
+            </div>
+            <div class="stat-item scroll-reveal">
+                <h3>50+</h3>
+                <p>👨‍🏫 Expert Teachers</p>
+            </div>
+            <div class="stat-item scroll-reveal">
+                <h3>10+</h3>
+                <p>🏅 Years Excellence</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses" id="courses">
+        <h2 class="section-title">🎯 Our Premium Courses</h2>
+        <div class="courses-grid">
+            <div class="course-card scroll-reveal-left">
+                <div class="course-icon">🎓</div>
+                <h3>JEE (Main & Advanced)</h3>
+                <p>Complete preparation for engineering aspirants targeting IITs, NITs and top engineering colleges with expert guidance</p>
+                <ul class="course-features">
+                    <li>Physics, Chemistry & Mathematics</li>
+                    <li>Regular Mock Tests & Performance Analysis</li>
+                    <li>24/7 Doubt Clearing Sessions</li>
+                    <li>Comprehensive Study Material & DPPs</li>
+                    <li>Previous Year Questions Discussion</li>
+                </ul>
+            </div>
+
+            <div class="course-card scroll-reveal">
+                <div class="course-icon">🔬</div>
+                <h3>NEET (UG & PG)</h3>
+                <p>Expert medical entrance coaching with NCERT-based approach and personalized attention for MBBS aspirants</p>
+                <ul class="course-features">
+                    <li>Biology, Physics & Chemistry</li>
+                    <li>NCERT Based Comprehensive Teaching</li>
+                    <li>15 Years Question Analysis</li>
+                    <li>Weekly Online Test Series</li>
+                    <li>Strategy Sessions & Tips</li>
+                </ul>
+            </div>
+
+            <div class="course-card scroll-reveal-right">
+                <div class="course-icon">⚖️</div>
+                <h3>UPSC (IAS/IPS/IFS)</h3>
+                <p>Complete civil services preparation with current affairs, answer writing and personality development guidance</p>
+                <ul class="course-features">
+                    <li>Prelims & Mains Complete Coverage</li>
+                    <li>Daily Current Affairs & Notes</li>
+                    <li>Answer Writing Practice</li>
+                    <li>Interview Preparation & Mock</li>
+                    <li>Optional Subject Guidance</li>
+                </ul>
+            </div>
+
+            <div class="course-card scroll-reveal-left">
+                <div class="course-icon">🏦</div>
+                <h3>Banking & SSC</h3>
+                <p>Specialized training for Bank PO, Clerk, SSC CGL, CHSL with speed enhancement and shortcut techniques</p>
+                <ul class="course-features">
+                    <li>Quantitative Aptitude Mastery</li>
+                    <li>Reasoning & English Language</li>
+                    <li>Banking & General Awareness</li>
+                    <li>Speed Enhancement Tricks</li>
+                    <li>Computer Knowledge Classes</li>
+                </ul>
+            </div>
+
+            <div class="course-card scroll-reveal">
+                <div class="course-icon">📊</div>
+                <h3>BITSAT & State CETs</h3>
+                <p>Focused preparation for BITSAT, MHT-CET, KCET and other state engineering exams with pattern-based training</p>
+                <ul class="course-features">
+                    <li>PCM Complete Syllabus</li>
+                    <li>Speed & Accuracy Training</li>
+                    <li>State-wise Exam Pattern</li>
+                    <li>Regular Assessment Tests</li>
+                    <li>Time Management Skills</li>
+                </ul>
+            </div>
+
+            <div class="course-card scroll-reveal-right">
+                <div class="course-icon">💼</div>
+                <h3>Government Exams</h3>
+                <p>Complete preparation for Railway, UPSSSC, NDA, CDS, Defence and other government recruitment exams</p>
+                <ul class="course-features">
+                    <li>All Subjects Coverage</li>
+                    <li>Exam Pattern Based Learning</li>
+                    <li>GK & Current Affairs Daily</li>
+                    <li>Regular Mock Test Series</li>
+                    <li>Physical & Medical Guidance</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">✨ Why Choose Elite Academy?</h2>
+        <div class="features-grid">
+            <div class="feature-item scroll-reveal">
+                <div class="feature-icon">👨‍🏫</div>
+                <h3>Expert Faculty</h3>
+                <p>Learn from IITians, doctors and highly experienced teachers with 10+ years of proven track record</p>
+            </div>
+            <div class="feature-item scroll-reveal">
+                <div class="feature-icon">📚</div>
+                <h3>Best Study Material</h3>
+                <p>Updated comprehensive notes, practice papers and question banks covering entire syllabus</p>
+            </div>
+            <div class="feature-item scroll-reveal">
+                <div class="feature-icon">💻</div>
+                <h3>Hybrid Learning</h3>
+                <p>Flexible online and offline classes with recorded lectures for revision anytime, anywhere</p>
+            </div>
+            <div class="feature-item scroll-reveal">
+                <div class="feature-icon">📝</div>
+                <h3>Regular Testing</h3>
+                <p>Weekly mock tests with AI-based performance analysis and personalized improvement strategy</p>
+            </div>
+            <div class="feature-item scroll-reveal">
+                <div class="feature-icon">🎯</div>
+                <h3>Personal Attention</h3>
+                <p>Small batch sizes ensuring individual focus and one-on-one doubt clearing for every student</p>
+            </div>
+            <div class="feature-item scroll-reveal">
+                <div class="feature-icon">🏆</div>
+                <h3>Proven Results</h3>
+                <p>15000+ successful students with top ranks in JEE, NEET, UPSC and other competitive exams</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <h2 class="section-title">💬 What Our Students Say</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card scroll-reveal">
+                <p>Elite Academy completely transformed my JEE preparation journey. The faculty's dedication, regular tests and personalized guidance helped me secure AIR 247 in JEE Advanced. The study material was comprehensive and doubt clearing sessions were amazing!</p>
+                <div class="student-info">
+                    <div class="student-avatar">RS</div>
+                    <div>
+                        <p class="student-name">Rahul Sharma</p>
+                        <p class="student-achievement">IIT Delhi, CSE Branch</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card scroll-reveal">
+                <p>Best decision of my life to join Elite Academy! The NCERT-based approach, regular mock tests and motivational support helped me crack NEET with flying colors. The teachers here are not just educators, they are true mentors who care about your success!</p>
+                <div class="student-info">
+                    <div class="student-avatar">PS</div>
+                    <div>
+                        <p class="student-name">Priya Singh</p>
+                        <p class="student-achievement">AIIMS Delhi, MBBS</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card scroll-reveal">
+                <p>The structured curriculum, current affairs sessions and answer writing practice at Elite Academy gave me the confidence to clear UPSC in my second attempt. The interview preparation was exceptional. Highly recommended for serious UPSC aspirants!</p>
+                <div class="student-info">
+                    <div class="student-avatar">AK</div>
+                    <div>
+                        <p class="student-name">Amit Kumar</p>
+                        <p class="student-achievement">IAS Officer, 2024 Batch</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner">
+        <h2>🚀 Ready To Start Your Success Journey?</h2>
+        <p>Join 15,000+ students who achieved their dreams with Elite Academy</p>
+        <a href="index.html" class="cta-button">Enroll Now - Limited Seats!</a>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>🎓 Elite Academy</h3>
+                    <p>India's most trusted coaching institute for competitive exams. We believe in quality education and personalized attention for every student.</p>
+                    <div class="social-links">
+                        <a href="#" title="Facebook">📘</a>
+                        <a href="#" title="Instagram">📷</a>
+                        <a href="#" title="YouTube">📺</a>
+                        <a href="#" title="WhatsApp">💬</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#home">Home</a>
+                    <a href="#courses">All Courses</a>
+                    <a href="#features">Why Choose Us</a>
+                    <a href="#testimonials">Success Stories</a>
+                    <a href="#contact">Contact Us</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Popular Courses</h3>
+                    <a href="#courses">JEE Coaching</a>
+                    <a href="#courses">NEET Coaching</a>
+                    <a href="#courses">UPSC Preparation</a>
+                    <a href="#courses">Banking & SSC</a>
+                    <a href="#courses">State CET Exams</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Information</h3>
+                    <p>📍 Elite Academy Building,<br>Mall Road, Amritsar,<br>Punjab - 143001, India</p>
+                    <p>📞 +91-98765-43210<br>📞 +91-98765-43211</p>
+                    <p>✉️ info@eliteacademy.com<br>✉️ admissions@eliteacademy.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Elite Academy. All Rights Reserved. | Designed by Rohanpreet Singh</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" onclick="scrollToTop()">↑</div>
+
+    <script>
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all scroll reveal elements
+        document.querySelectorAll('.scroll-reveal, .scroll-reveal-left, .scroll-reveal-right').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Counter animation for stats
+        const animateCounter = (element, target) => {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    const suffix = element.textContent.includes('%') ? '%' : '+';
+                    element.textContent = target.toLocaleString() + suffix;
+                    clearInterval(timer);
+                } else {
+                    const suffix = element.textContent.includes('%') ? '%' : '+';
+                    element.textContent = Math.floor(current).toLocaleString() + suffix;
+                }
+            }, 20);
+        };
+
+        // Observe stats section for counter animation
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    document.querySelectorAll('.stat-item h3').forEach(stat => {
+                        const text = stat.textContent;
+                        const number = parseInt(text.replace(/\D/g, ''));
+                        stat.textContent = '0';
+                        animateCounter(stat, number);
+                    });
+                    statsObserver.disconnect();
+                }
+            });
+        }, { threshold: 0.5 });
+
+        statsObserver.observe(document.querySelector('.stats'));
+
+        // Scroll to top button
+        const scrollTopBtn = document.querySelector('.scroll-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Add floating animation to course icons
+        document.querySelectorAll('.course-icon').forEach((icon, index) => {
+            icon.style.animationDelay = `${index * 0.2}s`;
+        });
+
+        // Create dynamic particles
+        const particlesContainer = document.querySelector('.particles');
+        for (let i = 0; i < 15; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.width = Math.random() * 15 + 5 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 10 + 's';
+            const colors = ['#ff6b9d', '#6c5ce7', '#81d4fa', '#ffd89b', '#c44569'];
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            particlesContainer.appendChild(particle);
+        }
+    </script>
+</body>
+</html>
